@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physics Ball Simulation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3a0ca3;
+            --accent-color: #7209b7;
+            --text-color: #f8f9fa;
+            --background-color: rgba(25, 25, 35, 0.85);
+            --success-color: #4cc9f0;
+            --warning-color: #f72585;
+            --slider-color: #4cc9f0;
+        }
+
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-color);
+        }
+
+        canvas {
+            display: block;
+        }
+
+        #ui-container {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: var(--text-color);
+            background: var(--background-color);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            min-width: 280px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        h2 {
+            margin-top: 0;
+            margin-bottom: 16px;
+            font-weight: 600;
+            font-size: 1.5rem;
+            color: var(--text-color);
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .control-group {
+            margin-bottom: 16px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        button {
+            flex: 1;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        #add-ball {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+        }
+
+        #reset {
+            background: linear-gradient(135deg, var(--warning-color), var(--accent-color));
+        }
+
+        .slider-container {
+            margin-bottom: 12px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .slider-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        input[type="range"] {
+            flex: 1;
+            -webkit-appearance: none;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            outline: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            background: var(--slider-color);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+        }
+
+        .value-display {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 4px 8px;
+            border-radius: 4px;
+            min-width: 30px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .info-text {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            margin: 4px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-text i {
+            font-size: 1rem;
+            color: var(--slider-color);
+        }
+    </style>
+</head>
+<body>
+    <div id="ui-container">
+        <h2><i class="fas fa-atom"></i> Physics Ball Simulation</h2>
+
+        <div class="button-group">
+            <button id="add-ball"><i class="fas fa-plus-circle"></i> Add Ball</button>
+            <button id="reset"><i class="fas fa-redo-alt"></i> Reset</button>
+        </div>
+
+        <div class="control-group">
+            <div class="slider-container">
+                <label for="gravity"><i class="fas fa-arrow-down"></i> Gravity:</label>
+                <div class="slider-wrapper">
+                    <input type="range" id="gravity" min="0" max="30" value="9.8" step="0.1">
+                    <span id="gravity-value" class="value-display">9.8</span>
+                </div>
+            </div>
+
+            <div class="slider-container">
+                <label for="bounce"><i class="fas fa-basketball-ball"></i> Bounciness:</label>
+                <div class="slider-wrapper">
+                    <input type="range" id="bounce" min="0" max="1" value="0.7" step="0.05">
+                    <span id="bounce-value" class="value-display">0.7</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-group">
+            <p class="info-text"><i class="fas fa-hand-pointer"></i> Click and drag to move the camera</p>
+            <p class="info-text"><i class="fas fa-mouse"></i> Click on balls to apply force</p>
+        </div>
+    </div>
+    <script type="module" src="./src/main.js"></script>
+</body>
+</html>

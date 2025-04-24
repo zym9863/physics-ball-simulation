@@ -1,0 +1,25 @@
+{
+  "name": "physics-ball-simulation",
+  "version": "1.0.0",
+  "description": "A physics ball simulation game using Three.js",
+  "main": "index.js",
+  "scripts": {
+    "start": "vite",
+    "build": "vite build"
+  },
+  "keywords": [
+    "three.js",
+    "physics",
+    "simulation",
+    "game"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cannon-es": "^0.20.0",
+    "three": "^0.159.0"
+  },
+  "devDependencies": {
+    "vite": "^5.4.18"
+  }
+}
